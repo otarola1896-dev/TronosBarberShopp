@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tronos Barber Shop | Elite Style</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        :root {
+            --negro-fondo: #0a0a0a;
+            --negro-tarjeta: #151515;
+            --dorado: #d4af37;
+            --dorado-brillante: #f9e38c;
+            --blanco: #ffffff;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--negro-fondo);
+            color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid var(--dorado);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo h1 { margin: 0; font-size: 1.8em; letter-spacing: 4px; color: var(--dorado); text-transform: uppercase; }
+
+        .nav-links a { color: #ccc; text-transform: uppercase; font-size: 0.85em; font-weight: 600; margin: 0 10px; transition: 0.3s; text-decoration: none; }
+        .nav-links a:hover { color: var(--dorado); }
+
+        .btn-reserva-online {
+            background-color: var(--dorado);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 2px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        /* --- Hero Section --- */
+        #inicio {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            width: 100%;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .hero-left { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+
+        .bienvenidos-box {
+            border: 1px solid var(--dorado);
+            padding: 40px;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .bienvenidos-box h2 { font-weight: 300; margin: 0; font-size: 1.2em; letter-spacing: 2px; }
+        .bienvenidos-box .highlight { display: block; font-size: 3.5em; font-weight: 900; line-height: 1; color: var(--dorado); }
+
+        .btn-wireframe {
+            background: var(--blanco);
+            color: #000;
+            padding: 15px 30px;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            width: fit-content;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border: 1px solid var(--dorado);
+            box-shadow: 20px 20px 0px var(--dorado);
+        }
+
+        /* --- SERVICIOS --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        h2 { font-size: 2.5em; text-transform: uppercase; margin-bottom: 40px; letter-spacing: 2px; }
+
+        .grid-servicios-precios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .lista-servicios {
+            background: var(--negro-tarjeta);
+            padding: 30px;
+            border: 1px solid #222;
+        }
+
+        .lista-servicios h3 {
+            color: var(--dorado);
+            border-bottom: 1px solid var(--dorado);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .item-precio {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #333;
+        }
+
+        .item-precio span:last-child { color: var(--dorado); font-weight: bold; }
+
+        /* --- Barberos --- */
+        .grid-barberos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .barbero-card { background: var(--negro-tarjeta); padding: 20px; border: 1px solid #333; transition: 0.3s; }
+        .barbero-card img { width: 100%; height: 300px; object-fit: cover; filter: grayscale(100%); }
+        .barbero-card h3 { margin: 15px 0 5px; color: var(--dorado); }
+
+        /* --- Galería --- */
+        .grid-galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .grid-galeria img { width: 100%; height: 250px; object-fit: cover; border: 1px solid #222; }
+
+        /* --- RESERVA ONLINE --- */
+        #reserva-online { background-color: var(--negro-tarjeta); border-top: 1px solid var(--dorado); border-bottom: 1px solid var(--dorado); }
+        .reserva-form { max-width: 800px; margin: 0 auto; text-align: left; }
+        .reserva-form label { display: block; margin-bottom: 8px; color: var(--dorado); font-weight: 600; text-transform: uppercase; font-size: 0.8em; }
+        .reserva-form select, .reserva-form input { 
+            width: 100%; padding: 12px; margin-bottom: 20px; background: #000; border: 1px solid #333; color: #fff; border-radius: 4px;
+        }
+        .grid-reserva { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-confirmar { 
+            width: 100%; background: var(--dorado); color: #000; border: none; padding: 15px; font-weight: 800; 
+            text-transform: uppercase; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        #mensaje-exito {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid var(--dorado);
+            color: var(--dorado);
+            font-weight: bold;
+            text-transform: uppercase;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- FAQ --- */
+        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
+        .faq-item { border-bottom: 1px solid #222; padding: 20px 0; }
+        .faq-pregunta { color: var(--dorado); font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+        footer { padding: 60px 20px; border-top: 1px solid #222; text-align: center; color: #666; }
+
+        @media (max-width: 800px) {
+            .hero-container, .grid-servicios-precios, .grid-reserva { grid-template-columns: 1fr; }
+            .grid-galeria { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo"><h1>TRONOS</h1></div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#barberos">Barberos</a>
+            <a href="#galeria">Galería</a>
+            <a href="#faq">Ayuda</a>
+        </div>
+        <a href="#reserva-online" class="btn-reserva-online">Reserva Online</a>
+    </nav>
+</header>
+
+<section id="inicio">
+    <div class="hero-container">
+        <div class="hero-left">
+            <div class="bienvenidos-box">
+                <h2>BIENVENIDOS A</h2>
+                <span class="highlight">TRONOS</span>
+                <span class="highlight">BARBER SHOP</span>
+            </div>
+            <a href="#" class="btn-wireframe">VEN RECLAMA TU TRONO</a>
+            <a href="#reserva-online" class="btn-wireframe" style="background: var(--dorado);">Reservar Cita</a>
+        </div>
+        <div class="hero-right">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000" alt="Interior Tronos">
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="section">
+    <h2>Nuestros Servicios</h2>
+    <div class="grid-servicios-precios">
+        <div class="lista-servicios">
+            <h3>Cortes de Cabello</h3>
+            <div class="item-precio"><span>Clásico</span><span>S/ 15</span></div>
+            <div class="item-precio"><span>Escolar</span><span>S/ 15</span></div>
+            <div class="item-precio"><span>Degradado</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>Drop Fade</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>Taper Fade</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>Burst Fade</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>Mullet</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>French Crop</span><span>S/ 20</span></div>
+            <div class="item-precio"><span>Buzz Cut</span><span>S/ 20</span></div>
+        </div>
+        <div class="lista-servicios">
+            <h3>Arreglo de Barba</h3>
+            <div class="item-precio"><span>Brasileño</span><span>S/ 5</span></div>
+            <div class="item-precio"><span>Francés</span><span>S/ 5</span></div>
+            <div class="item-precio"><span>Italiano</span><span>S/ 5</span></div>
+            <br>
+            <h3>Paquetes</h3>
+            <div class="item-precio"><span>Corte + Barba + Lavado</span><span>S/ 30</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="barberos" class="section">
+    <h2>Nuestros Barberos Elite</h2>
+    <div class="grid-barberos">
+        <div class="barbero-card">
+            <img src="https://img.freepik.com/fotos-premium/herramientas-peluqueria-fotografia-blanco-negro-lugar-trabajo-peluquero_217333-363.jpg" alt="Steven">
+            <h3>Steven Torres</h3>
+            <p>Master Barber</p>
+        </div>
+        <div class="barbero-card">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=500" alt="Diego">
+            <h3>Diego Guardia</h3>
+            <p>Especialista en Fade</p>
+        </div>
+        <div class="barbero-card">
+            <img src="https://img.freepik.com/fotos-premium/imagen-blanco-negro-conjunto-herramientas-peluqueria-profesional-stand-especial-salon-belleza_385506-7321.jpg" alt="Jhon">
+            <h3>Jhon Canovas</h3>
+            <p>Senior Barber</p>
+        </div>
+        <div class="barbero-card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.dUXO8nM8f54xBpjL2nNhIgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Alex">
+            <h3>Alex Ramirez</h3>
+            <p>Colorimetría y Estilo</p>
+        </div>
+        <div class="barbero-card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.tLnNRhHJ8UbW50uzqMBGDQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Samuel">
+            <h3>Samuel Valdivia</h3>
+            <p>Especialista en Fade</p>
+        </div>
+        <div class="barbero-card">
+            <img src="https://images.pexels.com/photos/10775073/pexels-photo-10775073.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200" alt="Jorge">
+            <h3>Jorge Diaz</h3>
+            <p>Especialista en Barba</p>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="section">
+    <h2>Trabajos Realizados</h2>
+    <div class="grid-galeria">
+        <img src="https://m.media-amazon.com/images/I/61AE5CYcBYL._AC_UF894,1000_QL80_.jpg" alt="Corte 1">
+        <img src="https://img.freepik.com/fotos-premium/barbero-hombre-barba-proceso-cortar-cliente-barberia-foto-blanco-negro_154092-8864.jpg" alt="Corte 2">
+        <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=400" alt="Corte 3">
+        <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?q=80&w=400" alt="Corte 4">
+    </div>
+</section>
+
+<section id="reserva-online" class="section">
+    <h2>Reserva Online</h2>
+    <div class="reserva-form">
+        <div class="grid-reserva">
+            <div>
+                <label>1. Corte de Cabello</label>
+                <select id="corte">
+                    <option>Clásico (S/ 15)</option>
+                    <option>Escolar (S/ 15)</option>
+                    <option>Degradado (S/ 20)</option>
+                    <option>Drop Fade (S/ 20)</option>
+                    <option>Taper Fade (S/ 20)</option>
+                    <option>Burst Fade (S/ 20)</option>
+                    <option>Mullet (S/ 20)</option>
+                    <option>French Crop (S/ 20)</option>
+                    <option>Buzz Cut (S/ 20)</option>
+                </select>
+            </div>
+            <div>
+                <label>2. Arreglo de Barba</label>
+                <select id="barba">
+                    <option>No corte de barba</option>
+                    <option>Brasileño (S/ 5)</option>
+                    <option>Francés (S/ 5)</option>
+                    <option>Italiano (S/ 5)</option>
+                </select>
+            </div>
+        </div>
+
+        <label>3. Selecciona Barbero</label>
+        <select id="barbero">
+            <option>Cualquier Barbero</option>
+            <option>Steven Torres</option>
+            <option>Diego Guardia</option>
+            <option>Jhon Canovas</option>
+            <option>Alex Ramirez</option>
+            <option>Samuel Valdivia</option>
+            <option>Jorge Diaz</option>
+        </select>
+
+        <div class="grid-reserva">
+            <div><label>4. Fecha</label><input type="date"></div>
+            <div><label>5. Hora</label><input type="time"></div>
+        </div>
+
+        <button type="button" class="btn-confirmar" onclick="confirmarReserva()">Confirmar Cita</button>
+        
+        <div id="mensaje-exito">RESERVA COMPLETA, LO ESPERAMOS</div>
+    </div>
+</section>
+
+<section id="faq" class="section">
+    <h2>Ayuda & FAQ</h2>
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-pregunta">¿Necesito previa cita?</div>
+            <div class="faq-respuesta">Recomendamos reservar, pero también atendemos por orden de llegada.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-pregunta">¿Qué métodos de pago aceptan?</div>
+            <div class="faq-respuesta">Efectivo, Yape, Plin y todas las tarjetas.</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Av. Angelica Gamarra, Lima, Perú | +51 994 999 431</p>
+    <p>&copy; 2026 TRONOS BARBER SHOP - El Reinado del Estilo</p>
+</footer>
+
+<script>
+    function confirmarReserva() {
+        document.getElementById('mensaje-exito').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
